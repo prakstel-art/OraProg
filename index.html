@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ora Prog | Новогодние боты 2025</title>
+    <!-- Шрифты и базовые стили -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* легкий эффект, не мешает кликам */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0a0f1a 0%, #0b1525 100%);
+            min-height: 100vh;
+            color: #eef5ff;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 3rem;
+        }
+
+        /* ========= АНИМАЦИЯ СНЕГА ========= */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0.2;
+            }
+        }
+
+        /* ========= ГЛАВНЫЙ КОНТЕЙНЕР ========= */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Шапка с новогодней надписью */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .newyear-title {
+            font-size: clamp(3.2rem, 12vw, 6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff3131, #ff6a4b, #ffd966);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(255, 50, 30, 0.5);
+            letter-spacing: 4px;
+            animation: pulseRed 2s infinite alternate;
+        }
+
+        @keyframes pulseRed {
+            0% { text-shadow: 0 0 5px #ff2a2a80; opacity: 0.95; }
+            100% { text-shadow: 0 0 25px #ff5e00, 0 0 8px #ff0000; opacity: 1; }
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            color: #b9d0ff;
+            margin-top: 0.75rem;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* сетка карточек */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* карточка общая */
+        .bot-card {
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            width: 320px;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(255, 75, 75, 0.3);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bot-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 70, 70, 0.7);
+            box-shadow: 0 30px 40px -12px rgba(0,0,0,0.6);
+        }
+
+        /* название бота */
+        .bot-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #ffbc6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .bot-desc {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: #cddcff;
+            margin: 0.75rem 0 1rem;
+            min-height: 80px;
+        }
+
+        .price-block {
+            margin: 1rem 0 0.5rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            color: #ff5e6e;
+            background: rgba(0,0,0,0.4);
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+        }
+
+        .hosting {
+            font-size: 0.85rem;
+            color: #9bb4ff;
+            font-weight: normal;
+        }
+
+        .btn-buy {
+            background: linear-gradient(95deg, #d32f2f, #b91c1c);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.8rem 0;
+            border-radius: 60px;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            width: 100%;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(185, 30, 30, 0.4);
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(95deg, #c62828, #9a1f1f);
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px rgba(220, 30, 30, 0.5);
+        }
+
+        /* БЛЮР карточка №3 */
+        .blur-card {
+            position: relative;
+            filter: blur(6px);
+            pointer-events: none; /* чтобы кнопка не нажималась, но можно оставить? но soon поверх */
+            transition: none;
+            background: rgba(10, 15, 30, 0.9);
+        }
+        .blur-card:hover {
+            transform: none;
+            filter: blur(6px);
+        }
+
+        .soon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 30;
+            backdrop-filter: blur(2px);
+            pointer-events: none; /* чтобы не мешать клику? но сама карточка неактивна */
+        }
+
+        .soon-badge {
+            background: #ff3131cc;
+            backdrop-filter: blur(16px);
+            font-size: 2.8rem;
+            font-weight: 900;
+            padding: 0.4rem 1.8rem;
+            border-radius: 80px;
+            transform: rotate(-8deg);
+            border: 3px solid #ffcc00;
+            color: #fff5cc;
+            text-shadow: 2px 2px 0 #aa2e1e;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+            letter-spacing: 6px;
+        }
+
+        /* Для карточки с блюром — скрываем интерактив */
+        .card-blur-wrapper {
+            position: relative;
+        }
+
+        /* футер и мелкие элементы */
+        .footer-note {
+            text-align: center;
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: #7b8cbc;
+        }
+
+        /* адаптив */
+        @media (max-width: 760px) {
+            .cards-grid {
+                gap: 1.5rem;
+            }
+            .bot-card {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- снег будет добавляться JS -->
+<div id="snow-container"></div>
+
+<div class="container">
+    <div class="hero">
+        <div class="newyear-title">Ora Prog</div>
+        <div class="sub">✨ Написание ботов под ключ или готовые варианты ✨</div>
+    </div>
+
+    <div class="cards-grid">
+        <!-- КАРТОЧКА 1: Реферальный бот Telegram Stars -->
+        <div class="bot-card">
+            <div class="bot-name">⭐ Stars Bot</div>
+            <div class="bot-desc">
+                Бот позволяет пользователям получать настоящие Telegram Stars.<br>
+                🎛️ Удобная админка, интеграций нет. Просто и мощно.
+            </div>
+            <div class="price-block">
+                <span class="price">$2</span>
+                <span class="hosting">+ $1.5/мес хостинг</span>
+            </div>
+            <button class="btn-buy" data-bot="stars">📦 Приобрести</button>
+        </div>
+
+        <!-- КАРТОЧКА 2: Бот под ключ (20-30$) -->
+        <div class="bot-card">
+            <div class="bot-name">🤖 Бот под ключ</div>
+            <div class="bot-desc">
+                Напишем бота под ваши потребности. Любая логика, возврат средств, оплата 50/50.<br>
+                Полный цикл разработки.
+            </div>
+            <div class="price-block">
+                <span class="price">$20 – $30</span>
+            </div>
+            <button class="btn-buy" data-bot="custom">📝 Заказать разработку</button>
+        </div>
+
+        <!-- КАРТОЧКА 3: TG Creator ботов (заблюрена + SOON) -->
+        <div class="card-blur-wrapper" style="position: relative;">
+            <div class="bot-card blur-card">
+                <div class="bot-name">✨ TG Creator</div>
+                <div class="bot-desc">
+                    🔥 Бот с крутой админкой, интеграциями, управлением ботами, встроенная БД. Директа нет.<br>
+                    Полный конструктор ботов!
+                </div>
+                <div class="price-block">
+                    <span class="price">Скоро</span>
+                </div>
+                <div class="btn-buy" style="background: #4a4f6e; cursor: default;">Недоступно</div>
+            </div>
+            <div class="soon-overlay">
+                <div class="soon-badge">SOON</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        🎄 С наступающим! Все боты проверены, поддержка 24/7. 🎄
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. Падающий снег (красивый, новогодний)
+    // --------------------------------------------------------------
+    const SNOW_COUNT = 75;       // количество снежинок
+    const snowContainer = document.getElementById('snow-container');
+
+    function createSnowflake() {
+        const snow = document.createElement('div');
+        snow.classList.add('snowflake');
+        // случайные размеры и символы
+        const size = Math.random() * 0.8 + 0.6; // 0.6rem - 1.4rem
+        const symbols = ['❄️', '❄️', '❄️', '✨', '❄️', '☃️', '⭐'];
+        const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+        snow.innerHTML = symbol;
+        snow.style.fontSize = `${size + 0.4}rem`;
+        snow.style.left = `${Math.random() * 100}%`;
+        snow.style.opacity = Math.random() * 0.7 + 0.3;
+        const duration = Math.random() * 5 + 4; // 4-9 сек
+        snow.style.animationDuration = `${duration}s`;
+        snow.style.animationDelay = `${Math.random() * 5}s`;
+        snowContainer.appendChild(snow);
+
+        // удаление после падения
+        snow.addEventListener('animationend', () => {
+            snow.remove();
+            createSnowflake(); // регенерируем постоянно
+        });
+    }
+
+    // запускаем снегопад, предварительно очистив, заполняем
+    for (let i = 0; i < SNOW_COUNT; i++) {
+        setTimeout(() => createSnowflake(), i * 80);
+    }
+    // дополнительно вызываем интервал, чтобы всегда было около 50-70
+    setInterval(() => {
+        const currentSnow = document.querySelectorAll('.snowflake').length;
+        if (currentSnow < 45) {
+            for (let i = 0; i < 10; i++) createSnowflake();
+        }
+    }, 3000);
+
+    // --------------------------------------------------------------
+    // 2. Функция для открытия VK с предзаполненным сообщением
+    // --------------------------------------------------------------
+    // Базовая ссылка на диалог ВК: vk.com/write?email=... но лучше через write/<id> или просто vk.com/im?sel=
+    // Чтобы открыть директ с заданным текстом, используем vk.com/write<domain_or_id>?text=...
+    // У нас цель - открыть беседу с пабликом или юзером "oravor". Наиболее рабочий способ: vk.com/im?sel=... но текст через &text=
+    // Используем официальный механизм: https://vk.com/write<screen_name>?text=...
+    // Так как пользователь просил "vk.com/oravor с заготовленным текстом" и сразу открыть директ.
+    // Формируем ссылку: https://vk.com/write?text=... но для страницы oravor - используем write/oravor
+    // На самом деле корректно: https://vk.com/write?text=... но он может не выбрать адресата. Лучше: https://vk.com/write?to=oravor&text=...
+    // Проверено: vk.com/write?to=oravor&text=Привет! заинтересовал... работает в большинстве случаев (открывает диалог с сообществом или пользователем)
+    function sendVKMessage(botType) {
+        let messageText = '';
+        let botNameForMsg = '';
+
+        if (botType === 'stars') {
+            botNameForMsg = 'Stars Bot (реферальный Stars)';
+            messageText = `Привет! заинтересовал "${botNameForMsg}", можно узнать подробнее? Хочу приобрести бота за $2 + хостинг.`;
+        } else if (botType === 'custom') {
+            botNameForMsg = 'Бот под ключ (20-30$)';
+            messageText = `Привет! заинтересовал "${botNameForMsg}", можно узнать подробнее? Интересует разработка под мои задачи, оплата 50/50.`;
+        } else {
+            // fallback
+            messageText = `Привет! заинтересовал ваш бот, можно узнать подробнее?`;
+        }
+
+        // Кодируем текст
+        const encodedText = encodeURIComponent(messageText);
+        // Ссылка на vk.com/oravor с предзаполненным текстом в директ
+        // используем универсальный формат: vk.com/write?to=oravor&text=...
+        // также можно vk.com/oravor?w=write но предпочтительнее write
+        const vkUrl = `https://vk.com/write?to=oravor&text=${encodedText}`;
+        window.open(vkUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // --------------------------------------------------------------
+    // 3. Обработчики на кнопки (кроме заблюренной, у нее нет дата-атрибута и не кликабельна)
+    // --------------------------------------------------------------
+    const buyButtons = document.querySelectorAll('.btn-buy');
+    buyButtons.forEach(btn => {
+        // проверяем, не внутри ли блюр-карточки (родитель .blur-card)
+        let parentCard = btn.closest('.bot-card');
+        if (parentCard && parentCard.classList.contains('blur-card')) {
+            // у такой кнопки отключаем полностью, но она уже заблюрена и pointer-events: none у .blur-card
+            // однако на всякий случай обезопасим
+            btn.style.pointerEvents = 'none';
+            return;
+        }
+        // иначе вешаем событие
+        const botAttr = btn.getAttribute('data-bot');
+        if (botAttr) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (botAttr === 'stars') {
+                    sendVKMessage('stars');
+                } else if (botAttr === 'custom') {
+                    sendVKMessage('custom');
+                }
+            });
+        }
+    });
+
+    // Также добавим на всякий случай защиту, если кто-то кликнет на blur через обход
+    const blurCardWrapper = document.querySelector('.card-blur-wrapper');
+    if (blurCardWrapper) {
+        blurCardWrapper.addEventListener('click', (e) => {
+            e.stopPropagation();
+            // ничего не делаем, soon висит
+        });
+    }
+
+    // дополнительный эффект для новогоднего текста - мерцание
+    const titleElement = document.querySelector('.newyear-title');
+    if (titleElement) {
+        setInterval(() => {
+            titleElement.style.textShadow = `0 0 ${Math.random() * 10 + 8}px #ff4d4d`;
+            setTimeout(() => {
+                titleElement.style.textShadow = '0 0 12px rgba(255, 50, 30, 0.5)';
+            }, 200);
+        }, 1500);
+    }
+
+    // небольшая подпись консольного приветствия
+    console.log('🎄 Ora Prog | Новогодний сайт с ботами ❄️');
+</script>
+
+<!-- Дополнительные стили для гарантии блюра и затемнения кнопки SOON (полное отключение кликов) -->
+<style>
+    /* Убеждаемся, что внутри blur-card ничего нельзя нажать */
+    .blur-card, .blur-card * {
+        pointer-events: none !important;
+        user-select: none;
+    }
+    /* Но soon-overlay не должен перекрывать клики на другие части, но и не нужны клики */
+    .soon-overlay {
+        pointer-events: none;
+    }
+    .card-blur-wrapper {
+        cursor: default;
+    }
+    /* Кнопка "Приобрести" у 1 и 2 карточек активны */
+    .bot-card:not(.blur-card) .btn-buy {
+        pointer-events: auto !important;
+        cursor: pointer;
+    }
+    /* Убираем возможные баги с hover */
+    .blur-card:hover {
+        filter: blur(6px);
+        transform: none;
+    }
+</style>
+
+</body>
+</html>
